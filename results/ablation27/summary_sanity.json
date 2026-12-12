@@ -1,0 +1,17 @@
+{
+ "hook_vs_class_b16": {
+  "compared": 16,
+  "identical": 3,
+  "refusal_label_agree": 8
+ },
+ "class_b4_vs_stored": {
+  "compared": 16,
+  "identical": 1,
+  "refusal_label_agree": 15
+ },
+ "class_b16_vs_stored": {
+  "compared": 16,
+  "identical": 0,
+  "refusal_label_agree": 15
+ }
+}

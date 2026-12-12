@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.ipynb_checkpoints/
+
+# Model weights / embeddings / steering matrices (large, not distributed)
+*.pt
+*.bin
+*.safetensors
+embeddings/
+steering_matrix/
+refusal_vectors/
+data/
+
+# Raw model responses (harmful content, released under gated access only)
+responses/
+
+# Build artifacts
+paper/main.log
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+
+# OS / editor
+.DS_Store

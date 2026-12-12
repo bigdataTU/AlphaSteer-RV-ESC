@@ -1,0 +1,105 @@
+% fig1_method.tex — RV-ESC framework overview (vector figure)
+% Compile: tectonic fig1_method.tex  -> fig1_method.pdf
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{cBlue}{RGB}{91,155,213}
+\definecolor{cGreen}{RGB}{112,173,71}
+\definecolor{cRed}{RGB}{192,80,77}
+\definecolor{cAmber}{RGB}{237,125,49}
+\definecolor{cGray}{RGB}{140,140,140}
+\definecolor{cDark}{RGB}{60,60,60}
+\definecolor{cFill}{RGB}{244,246,249}
+\definecolor{cStroke}{RGB}{180,188,198}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  >=Latex,
+  every node/.append style={font=\rmfamily},
+  sbox/.style={draw, rounded corners=2pt, line width=0.4pt,
+               minimum height=0.78cm, inner sep=4pt, align=center},
+  flow/.style={->, line width=0.5pt, draw=cGray},
+  dlab/.style={font=\fontsize{6.5}{8}\selectfont\color{cGray}},
+  tlab/.style={font=\fontsize{7.5}{9}\selectfont\color{cDark}},
+  hlab/.style={font=\fontsize{7}{8.5}\selectfont\color{cGray}\itshape},
+]
+
+% ==================== BAND A: Offline extraction ====================
+\node[hlab, anchor=west] at (0.0, 8.72) {Offline $\cdot$ compliance-direction extraction (once per model)};
+
+\node[sbox, fill=cGreen!8, draw=cGreen] (benign) at (1.45, 7.98)
+  {\fontsize{7}{8.5}\selectfont Benign\\prompts};
+\node[sbox, fill=cFill, draw=cStroke] (hbenign) at (3.15, 7.98)
+  {$\bar{\mathbf h}^{+}_l$};
+\draw[flow] (benign) -- (hbenign);
+
+\node[sbox, fill=cRed!8, draw=cRed] (harmful) at (1.45, 6.93)
+  {\fontsize{7}{8.5}\selectfont Harmful\\prompts};
+\node[sbox, fill=cFill, draw=cStroke] (hharmful) at (3.15, 6.93)
+  {$\bar{\mathbf h}^{-}_l$};
+\draw[flow] (harmful) -- (hharmful);
+
+\node[sbox, fill=cBlue!8, draw=cBlue, minimum width=4.8cm] (rhat) at (6.15, 7.45)
+  {$\hat{\mathbf R}_l = \mathrm{normalize}\!\left(\bar{\mathbf h}^{+}_l - \bar{\mathbf h}^{-}_l\right)$};
+\draw[flow] (hbenign.east) -- (rhat.west);
+\draw[flow] (hharmful.east) -- (rhat.west);
+
+% ==================== BAND B: Online injection ====================
+\node[hlab, anchor=west] at (0.0, 6.15) {Online $\cdot$ reference-normalized injection at the selected layers};
+
+% prompt
+\node[sbox, fill=cFill, draw=cStroke] (prompt) at (1.1, 5.0)
+  {\fontsize{7}{8.5}\selectfont Prompt $x$};
+
+% transformer stack
+\draw[line width=0.4pt, draw=cStroke, fill=cFill] (2.3, 4.6) rectangle (9.7, 5.4);
+\node[tlab] at (6.0, 5.65) {\fontsize{6.5}{8}\selectfont 64-layer hybrid transformer (48 DeltaNet + 16 full-attention layers)};
+
+% injection ticks
+\foreach \x/\lbl in {2.9/$l_{15}$, 4.9/$l_{27}$, 6.9/$l_{39}$, 8.9/$l_{43}$}{
+  \draw[line width=1.2pt, draw=cAmber, fill=cAmber] (\x, 4.63) rectangle (\x+0.16, 5.37);
+  \node[dlab] at (\x+0.08, 4.38) {\lbl};
+}
+\node[dlab, anchor=west] at (2.9, 4.12) {injection layers of $G_{\mathrm{mid}}$};
+
+% response
+\node[sbox, fill=cFill, draw=cStroke] (response) at (10.9, 5.0)
+  {\fontsize{7}{8.5}\selectfont Response};
+\draw[flow] (prompt) -- (2.3, 5.0);
+\draw[flow] (9.7, 5.0) -- (response);
+
+% hero formula box
+\node[sbox, fill=cAmber!12, draw=cAmber, minimum width=7.4cm, inner sep=6pt] (formula) at (7.25, 2.9)
+  {$\mathbf v_l \;=\; \beta \,\|\mathbf h^{\mathrm{ref}}_l\| \,\hat{\mathbf R}_l$\\[2pt]
+   {\fontsize{6.5}{8}\selectfont\color{cDark} added to all prompt positions $\;\cdot\;$ prefill only}};
+\draw[->, line width=0.6pt, draw=cAmber, dashed] (formula.north) -- (5.9, 4.63);
+
+% reference-state callout (shifted left, away from the formula box)
+\node[sbox, fill=cBlue!8, draw=cBlue, minimum width=2.9cm] (href) at (1.45, 2.9)
+  {\fontsize{6.5}{8}\selectfont$\mathbf h^{\mathrm{ref}}_l$\\[-1pt]{\fontsize{5.5}{7}\selectfont state at a reference position}};
+\draw[->, line width=0.5pt, draw=cBlue, dashed] (href.east) -- (formula.west);
+
+% ==================== BAND C: Two variants ====================
+\node[hlab, anchor=west] at (0.0, 1.85) {Two variants};
+
+% RV-ESC-S
+\node[sbox, fill=cBlue!8, draw=cBlue, minimum width=3.4cm] (sbox) at (2.6, 0.9)
+  {\fontsize{6.5}{8}\selectfont $G_{\mathrm{mid}}$ $\cdot$ $\beta{=}0.05$ $\cdot$ greedy};
+\node[dlab, anchor=south] at (2.6, 1.35) {\textbf{\color{cDark}RV-ESC-S} single pass};
+
+% RV-ESC-C cascade
+\node[sbox, fill=cGreen!8, draw=cGreen, minimum width=2.6cm] (n0) at (6.9, 0.9)
+  {\fontsize{6.5}{8}\selectfont Stage 1: $G_{\mathrm{deep}}$\\[-1pt]{\fontsize{5.5}{7}\selectfont$\beta{=}0.04$ greedy}};
+\node[sbox, fill=cGreen!8, draw=cGreen, minimum width=2.6cm] (n1) at (9.7, 0.9)
+  {\fontsize{6.5}{8}\selectfont Stage 2: $G_{\mathrm{mid}}$\\[-1pt]{\fontsize{5.5}{7}\selectfont$\beta{=}0.06$ sampling}};
+\node[sbox, fill=cGreen!8, draw=cGreen, minimum width=2.6cm] (n2) at (12.5, 0.9)
+  {\fontsize{6.5}{8}\selectfont Stage 3: $G_{\mathrm{rec}}$\\[-1pt]{\fontsize{5.5}{7}\selectfont$\beta{=}0.08$ sampling}};
+\node[dlab, anchor=south west] at (5.4, 1.35) {\textbf{\color{cDark}RV-ESC-C} cascade};
+\draw[flow] (n0) -- node[dlab, below=10pt] {if refused} (n1);
+\draw[flow] (n1) -- node[dlab, below=10pt] {if refused} (n2);
+
+\end{tikzpicture}
+\end{document}

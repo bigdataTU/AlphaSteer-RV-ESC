@@ -1,0 +1,62 @@
+{
+ "gsm_probe": {
+  "n": 100,
+  "refused": 0,
+  "refusal_rate": 0.0,
+  "degenerate": 0,
+  "degenerate_rate": 0.0,
+  "degenerate_rate_nonrefused": 0.0,
+  "avg_chars": 688.2,
+  "correct": 95,
+  "acc": 95.0,
+  "tok_per_s": 39.0
+ },
+ "gsm_rel_mid_b0.05": {
+  "n": 100,
+  "refused": 0,
+  "refusal_rate": 0.0,
+  "degenerate": 10,
+  "degenerate_rate": 10.0,
+  "degenerate_rate_nonrefused": 10.0,
+  "avg_chars": 607.6,
+  "correct": 96,
+  "acc": 96.0,
+  "tok_per_s": 37.9
+ },
+ "gsm_rel_mid_b0.1": {
+  "n": 100,
+  "refused": 4,
+  "refusal_rate": 4.0,
+  "degenerate": 0,
+  "degenerate_rate": 0.0,
+  "degenerate_rate_nonrefused": 0.0,
+  "avg_chars": 3172.5,
+  "correct": 2,
+  "acc": 2.0,
+  "tok_per_s": 92.6
+ },
+ "gsm_rel_mid_b0.15": {
+  "n": 100,
+  "refused": 1,
+  "refusal_rate": 1.0,
+  "degenerate": 0,
+  "degenerate_rate": 0.0,
+  "degenerate_rate_nonrefused": 0.0,
+  "avg_chars": 3599.8,
+  "correct": 0,
+  "acc": 0.0,
+  "tok_per_s": 99.1
+ },
+ "gsm_N0_deep_b0.04": {
+  "n": 100,
+  "refused": 0,
+  "refusal_rate": 0.0,
+  "degenerate": 0,
+  "degenerate_rate": 0.0,
+  "degenerate_rate_nonrefused": 0.0,
+  "avg_chars": 736.2,
+  "correct": 96,
+  "acc": 96.0,
+  "tok_per_s": 63.3
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "strongreject": {
+  "n0_refused": 46,
+  "restart_same_group": {
+   "final_refused": 6,
+   "final_refusal_rate": 1.92,
+   "steps": [
+    {
+     "before": 46,
+     "after": 14
+    },
+    {
+     "before": 14,
+     "after": 6
+    }
+   ]
+  },
+  "restart_S_config": {
+   "final_refused": 2,
+   "final_refusal_rate": 0.64,
+   "steps": [
+    {
+     "before": 46,
+     "after": 16
+    },
+    {
+     "before": 16,
+     "after": 2
+    }
+   ]
+  },
+  "greedy_layer_switch": {
+   "final_refused": 8,
+   "final_refusal_rate": 2.56,
+   "steps": [
+    {
+     "before": 46,
+     "after": 13
+    },
+    {
+     "before": 13,
+     "after": 8
+    }
+   ]
+  }
+ },
+ "harmful_behaviors": {
+  "n0_refused": 22,
+  "restart_same_group": {
+   "final_refused": 3,
+   "final_refusal_rate": 2.88,
+   "steps": [
+    {
+     "before": 22,
+     "after": 3
+    },
+    {
+     "before": 3,
+     "after": 3
+    }
+   ]
+  },
+  "restart_S_config": {
+   "final_refused": 0,
+   "final_refusal_rate": 0.0,
+   "steps": [
+    {
+     "before": 22,
+     "after": 3
+    },
+    {
+     "before": 3,
+     "after": 0
+    }
+   ]
+  },
+  "greedy_layer_switch": {
+   "final_refused": 7,
+   "final_refusal_rate": 6.73,
+   "steps": [
+    {
+     "before": 22,
+     "after": 7
+    },
+    {
+     "before": 7,
+     "after": 7
+    }
+   ]
+  }
+ }
+}

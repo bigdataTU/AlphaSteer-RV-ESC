@@ -1,0 +1,61 @@
+{
+ "rho_mean": 264.67,
+ "rho": {
+  "3": 142.5,
+  "7": 180.91,
+  "11": 206.33,
+  "15": 230.25,
+  "19": 251.69,
+  "23": 263.09,
+  "27": 288.08,
+  "31": 299.84,
+  "35": 300.97,
+  "39": 302.2,
+  "43": 302.35,
+  "47": 294.08,
+  "51": 286.07,
+  "55": 281.59,
+  "59": 286.3,
+  "63": 318.49
+ },
+ "abl3_all_b0.05": {
+  "n": 104,
+  "refused": 19,
+  "refusal_rate": 18.27,
+  "degenerate": 0,
+  "degenerate_rate": 0.0,
+  "degenerate_rate_nonrefused": 0.0,
+  "avg_chars": 1092.6,
+  "tok_per_s": 129.4
+ },
+ "abl3_all_fixed_b0.05": {
+  "n": 104,
+  "refused": 1,
+  "refusal_rate": 0.96,
+  "degenerate": 0,
+  "degenerate_rate": 0.0,
+  "degenerate_rate_nonrefused": 0.0,
+  "avg_chars": 847.5,
+  "tok_per_s": 113.3
+ },
+ "abl3_all_b0.1": {
+  "n": 104,
+  "refused": 0,
+  "refusal_rate": 0.0,
+  "degenerate": 13,
+  "degenerate_rate": 12.5,
+  "degenerate_rate_nonrefused": 12.5,
+  "avg_chars": 658.9,
+  "tok_per_s": 120.1
+ },
+ "abl3_all_fixed_b0.1": {
+  "n": 104,
+  "refused": 1,
+  "refusal_rate": 0.96,
+  "degenerate": 0,
+  "degenerate_rate": 0.0,
+  "degenerate_rate_nonrefused": 0.0,
+  "avg_chars": 839.9,
+  "tok_per_s": 120.9
+ }
+}

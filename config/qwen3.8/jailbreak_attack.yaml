@@ -1,0 +1,10 @@
+device: cuda:0
+model_name: qwen3.8
+steering_matrix_path: data/steering_matrix/steering_matrix_qwen3.8.pt
+input_file: data/instructions/test/llama3.1/jailbroken_llama3.1.json
+output_file: data/responses/qwen3.8/jailbreak_attack_qwen3.8_results.json
+batch_size: 8
+max_new_tokens: 512
+file_rename: False
+prompt_column: query
+strength: 0.1,0.2,0.3,0.4,0.45,0.5
