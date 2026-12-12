@@ -15,11 +15,13 @@ vectors are computed once per model and a single dimensionless coefficient
 ```
 src/        model classes (Qwen-3.5 RV steerer, AlphaSteer models, utilities)
 scripts/    generation, scoring, and 27B ablation drivers
-paper/      LaTeX source of the paper (main.tex) and vector figures
 evaluation/ benchmark harness (StrongREJECT, harmful_behaviors, capability)
 results/    aggregated ablation summaries (counts/rates only, no raw text)
 config/     experiment configurations
 ```
+
+The LaTeX source of the paper and its figures are not distributed in this
+code repository.
 
 ## Reproducing the main results
 
